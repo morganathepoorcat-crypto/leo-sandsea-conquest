@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LEO • Sandsea Conquest — Field Manual</title>
+<meta name="description" content="Official LEO Alliance Field Manual for Sandsea Conquest. Tactical maps, squad assignments, and real-time battle guides." />
+<meta property="og:title" content="LEO • Sandsea Conquest Field Manual" />
+<meta property="og:description" content="Tactical coordination tool for the LEO Alliance in the Sandsea Conquest event." />
+<meta property="og:image" content="assets/logo.png" />
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="lang-en">
+
+<!-- Onboarding overlay (shown once on first Battlefield view) -->
+<div class="onboard-backdrop" id="onboardBackdrop">
+  <div class="onboard-card">
+    <h3><span data-i18n="ui_1">How to Read the Battlefield</span></h3>
+    <div class="subline"><span data-i18n="ui_2">// Quick legend · dismiss when ready</span></div>
+    <div class="onboard-list">
+      <div class="onboard-item" style="--onboard-color: rgba(180,110,40,0.85);">
+        <div class="swatch"><svg viewBox="0 0 44 28"><line x1="2" y1="14" x2="42" y2="14" stroke="rgba(180,110,40,0.85)" stroke-width="4" stroke-linecap="round"/></svg></div>
+        <div class="text"><span data-i18n="ui_3"><b>Orange lines = roads.</b> Troops march along these. Tap any stronghold to see its road connections.</span></div>
+      </div>
+      <div class="onboard-item" style="--onboard-color: #ff5530;">
+        <div class="swatch"><svg viewBox="0 0 44 28"><line x1="2" y1="14" x2="42" y2="14" stroke="#ff5530" stroke-width="4" stroke-linecap="round" filter="drop-shadow(0 0 3px rgba(255,85,48,0.7))"/></svg></div>
+        <div class="text"><span data-i18n="ui_4"><b>Red pulsing lines = gateways to S100.</b> Only routes to the Drilling Platform (the big +40,000 point target).</span></div>
+      </div>
+      <div class="onboard-item" style="--onboard-color: rgba(220,220,220,0.55);">
+        <div class="swatch"><svg viewBox="0 0 44 28"><line x1="2" y1="14" x2="42" y2="14" stroke="rgba(220,220,220,0.7)" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round"/></svg></div>
+        <div class="text"><span data-i18n="ui_5"><b>White dashed lines = cross-faction paths.</b> Use these to raid enemy territory in Phase 3.</span></div>
+      </div>
+      <div class="onboard-item" style="--onboard-color: var(--sand-300);">
+        <div class="swatch" style="font-size: 22px;">👆</div>
+        <div class="text"><span data-i18n="ui_6"><b>Tap any stronghold</b> to see its name, points/min, and connected roads.</span></div>
+      </div>
+    </div>
+    <button class="onboard-btn" id="onboardDismiss"><span data-i18n="ui_7">GOT IT</span></button>
+  </div>
+</div>
+
+<header class="field-header">
+  <div class="head-row">
+    <img src="assets/logo.png" alt="LEO" class="app-logo">
+    <div class="head-titles">
+      <div>
+        <h1><span data-i18n="ui_8">Sandsea Conquest</span></h1>
+        <div class="sub"><span data-i18n="ui_9">LEO Alliance · Field Manual</span></div>
+      </div>
+    </div>
+    <div class="head-meta">
+      <div class="item">
+        <span data-i18n="ui_10">Duration</span>
+        <b>1H 0M</b>
+      </div>
+      <div class="item">
+        <span data-i18n="ui_11">Phases</span>
+        <b>3</b>
+      </div>
+    </div>
+    <div class="lang-toggle">
+      <button class="active" data-set-lang="en">🇬🇧 EN</button>
+      <button data-set-lang="tr">🇹🇷 TR</button>
+      <button data-set-lang="ru">🇷🇺 RU</button>
+      <button data-set-lang="ja">🇯🇵 JA</button>
+      <button data-set-lang="de">🇩🇪 DE</button>
+      <button data-set-lang="es">🇪🇸 ES</button>
+      <button data-set-lang="ko">🇰🇷 KO</button>
+      <button data-set-lang="fr">🇫🇷 FR</button>
+      <button data-set-lang="ar">🇸🇦 AR</button>
+      <button data-set-lang="id">🇮🇩 ID</button>
+      <button data-set-lang="th">🇹🇭 TH</button>
+      <button data-set-lang="pt">🇵🇹 PT</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="map"><span class="num">01</span><span data-i18n="ui_12">Battlefield</span></button>
+    <button class="tab-btn" data-tab="phases"><span class="num">02</span><span data-i18n="ui_13">Phases</span></button>
+    <button class="tab-btn" data-tab="squads"><span class="num">03</span><span data-i18n="ui_210">Legion 1</span></button>
+    <button class="tab-btn" data-tab="legion2"><span class="num">04</span><span data-i18n="ui_211">Legion 2</span></button>
+    <button class="tab-btn" data-tab="mechanics"><span class="num">05</span><span data-i18n="ui_15">Mechanics</span></button>
+    <button class="tab-btn" data-tab="tactician"><span class="num">06</span><span data-i18n="ui_209">Tactician</span></button>
+    <button class="tab-btn" data-tab="plan"><span class="num">07</span><span data-i18n="ui_16">Battle Plan</span></button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ====== MAP TAB ====== -->
+<section class="panel active" data-panel="map">
+  <h2 class="section-title"><span data-i18n="ui_17">Battlefield Reconnaissance</span></h2>
+  <div class="section-sub"><span data-i18n="ui_18">// All 94 strongholds · Click any to inspect</span></div>
+
+  <div class="callout-box">
+    <div class="label">⚠ <span data-i18n="ui_19">Critical Strategic Note</span></div>
+    <div class="text">
+      <span data-i18n="ui_20"><b>Troops can ONLY march along connected roads.</b> Plan your push by following the orange road network.<br><br><b>Vessel Stations 30 & 31 of every faction connect directly to S100 (Drilling Platform)</b> — the ONLY routes to the center (highlighted in red, pulsing). <b>LEO must commit two strongest squads to take and hold A30 + A31</b> from match start. Hover any stronghold to see its connections.</span>
+    </div>
+  </div>
+
+  <div class="map-controls">
+    <label><input type="checkbox" id="tgl-bg" checked> <span data-i18n="ui_21">Game map</span></label>
+    <label><input type="checkbox" id="tgl-roads" checked> <span data-i18n="ui_22">Roads</span></label>
+    <label><input type="checkbox" id="tgl-labels" checked> <span data-i18n="ui_23">Labels</span></label>
+    <div class="group">
+      <span data-i18n="ui_24">Opacity</span>
+      <input type="range" id="opacity" min="0" max="100" value="55">
+    </div>
+    <div class="group">
+      <span data-i18n="ui_25">Phase filter:</span>
+      <div class="phase-pills">
+        <button class="phase-pill active" data-phase="all">ALL</button>
+        <button class="phase-pill" data-phase="1">P1</button>
+        <button class="phase-pill" data-phase="2">P2</button>
+        <button class="phase-pill" data-phase="3">P3</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-frame" id="mapFrame">
+    <img class="map-bg" id="mapBg" alt="Sandsea map">
+    <svg class="map-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none" id="mapSvg">
+      <g id="roadsGroup"></g>
+      <g id="nodesGroup"></g>
+    </svg>
+    <div class="node-tooltip" id="tooltip"></div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="dot" style="background:var(--neutral); border:2px solid #5a8800;"></span><span class="lbl"><span data-i18n="ui_26">Drilling Platform</span></span><span class="meta">+2,000/min · +40k</span></div>
+    <div class="legend-item"><span class="dot" style="background:#f0e070; border:2px solid #aa8810;"></span><span class="lbl"><span data-i18n="ui_27">Helipad</span></span><span class="meta">+1,500/min · ×3</span></div>
+    <div class="legend-item"><span class="dot" style="background:#f0d090; border:2px solid #8a6018;"></span><span class="lbl"><span data-i18n="ui_28">Lighthouse</span></span><span class="meta">+1,500/min · ×3</span></div>
+    <div class="legend-item"><span class="dot" style="background:#d8503a;"></span><span class="lbl"><span data-i18n="ui_29">Colossal Wreckage</span></span><span class="meta">+500/min · ×15</span></div>
+    <div class="legend-item"><span class="dot" style="background:#7090b8;"></span><span class="lbl"><span data-i18n="ui_30">Stranded Ship</span></span><span class="meta">+150/min · ×27</span></div>
+    <div class="legend-item"><span class="dot" style="background:var(--imperium);"></span><span class="lbl"><span data-i18n="ui_31">Vessel Station</span></span><span class="meta">+50/min · ×18</span></div>
+    <div class="legend-item"><span class="dot" style="background:#8a8478;"></span><span class="lbl"><span data-i18n="ui_32">Abandoned Ship</span></span><span class="meta">+50/min · ×27</span></div>
+    <div class="legend-item"><span class="dot" style="width:24px; height:4px; background:rgba(180,110,40,0.85); border-radius:0;"></span><span class="lbl"><span data-i18n="ui_33">Road</span></span><span class="meta"><span data-i18n="ui_34">Marching path</span></span></div>
+    <div class="legend-item"><span class="dot" style="width:24px; height:4px; background:#ff5530; border-radius:0; box-shadow:0 0 6px #ff5530;"></span><span class="lbl"><span data-i18n="ui_35">Gateway Road</span></span><span class="meta"><span data-i18n="ui_36">S100 access</span></span></div>
+  </div>
+
+  <h3 class="block-title"><span data-i18n="ui_37">The Three Factions</span></h3>
+  <div class="building-grid">
+    <div class="bldg-card" style="border-left-color: var(--imperium);">
+      <div class="ico" style="background: rgba(176,122,216,0.25); color: var(--imperium); font-weight:700;">⚓</div>
+      <div class="info">
+        <div class="name" style="color: var(--imperium);">Imperium</div>
+        <div class="lvl">FACTION A · <span data-i18n="ui_38">Bottom-left</span></div>
+        <div class="desc"><span data-i18n="ui_39">Anchor crest. Helipad A1.</span></div>
+      </div>
+    </div>
+    <div class="bldg-card" style="border-left-color: var(--bloodforged);">
+      <div class="ico" style="background: rgba(216,80,58,0.25); color: var(--bloodforged); font-weight:700;">☠</div>
+      <div class="info">
+        <div class="name" style="color: var(--bloodforged);">Bloodforged</div>
+        <div class="lvl">FACTION B · <span data-i18n="ui_40">Top</span></div>
+        <div class="desc"><span data-i18n="ui_41">Skull crest. Helipad B1.</span></div>
+      </div>
+    </div>
+    <div class="bldg-card" style="border-left-color: var(--honorbound);">
+      <div class="ico" style="background: rgba(232,184,64,0.25); color: var(--honorbound); font-weight:700;">★</div>
+      <div class="info">
+        <div class="name" style="color: var(--honorbound);">Honorbound</div>
+        <div class="lvl">FACTION C · <span data-i18n="ui_42">Bottom-right</span></div>
+        <div class="desc"><span data-i18n="ui_43">Wing crest. Helipad C1.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PHASES TAB ====== -->
+<section class="panel" data-panel="phases">
+  <h2 class="section-title"><span data-i18n="ui_44">Battle Phases</span></h2>
+  <div class="section-sub"><span data-i18n="ui_45">// 1 hour total · 3 phases of escalation</span></div>
+
+  <div class="timeline">
+    <div class="timeline-track">
+      <div class="timeline-fill" style="width:100%"></div>
+      <div class="timeline-marker" style="left:0%"><div class="label" data-i18n="ui_46">READY</div><div class="time">3 MIN</div><div class="dot"></div></div>
+      <div class="timeline-marker bottom" style="left:5%"><div class="dot"></div><div class="label">PHASE 1</div><div class="time">17 MIN</div></div>
+      <div class="timeline-marker" style="left:33%"><div class="label">PHASE 2</div><div class="time">20 MIN</div><div class="dot"></div></div>
+      <div class="timeline-marker bottom" style="left:67%"><div class="dot"></div><div class="label">PHASE 3</div><div class="time">20 MIN</div></div>
+      <div class="timeline-marker" style="left:100%"><div class="label" data-i18n="ui_47">END</div><div class="time">60 MIN</div><div class="dot"></div></div>
+    </div>
+  </div>
+
+  <div class="phase-cards">
+    <div class="phase-card">
+      <div class="phase-num">PRE-COMBAT</div>
+      <div class="phase-name"><span data-i18n="ui_48">Ready</span></div>
+      <div class="duration">3 min</div>
+      <div class="desc"><span data-i18n="ui_49">Battlefield opens. Position troops at Helipad. No combat yet.</span></div>
+    </div>
+    <div class="phase-card" style="border-top-color: var(--imperium);">
+      <div class="phase-num">PHASE 01 · <span data-i18n="ui_50">Land Grab</span></div>
+      <div class="phase-name"><span data-i18n="ui_51">Stronghold Contest</span></div>
+      <div class="duration">17 min</div>
+      <div class="desc"><span data-i18n="ui_52">Capture as many strongholds as possible. Steal enemy-controlled ones. Points stack continuously.</span></div>
+      <ul>
+        <li data-i18n="ui_53"><b>Priority:</b> Lock down own zone first</li>
+        <li data-i18n="ui_54">Push toward A30/A31 (gateways)</li>
+        <li data-i18n="ui_55">Take Vessel Stations for Sandrunner access</li>
+      </ul>
+    </div>
+    <div class="phase-card" style="border-top-color: var(--honorbound);">
+      <div class="phase-num">PHASE 02 · <span data-i18n="ui_56">Tower Wars</span></div>
+      <div class="phase-name"><span data-i18n="ui_57">Lighthouse Unlock</span></div>
+      <div class="duration">20 min</div>
+      <div class="desc"><span data-i18n="ui_58">Lighthouse strongholds (A24, B24, C24) become contestable. Massive point generators with Marshal slots.</span></div>
+      <div class="unlocks">
+        <b><span data-i18n="ui_59">Unlocks:</span></b> Lighthouse · War Banner Points 2 & 5
+      </div>
+    </div>
+    <div class="phase-card" style="border-top-color: var(--bloodforged);">
+      <div class="phase-num">PHASE 03 · <span data-i18n="ui_60">The Endgame</span></div>
+      <div class="phase-name"><span data-i18n="ui_61">Drilling Platform</span></div>
+      <div class="duration">20 min</div>
+      <div class="desc"><span data-i18n="ui_62">Center unlocks. Worth +40,000 bonus points to whoever holds it at end. Generates +2,000/min while held.</span></div>
+      <div class="unlocks">
+        <b><span data-i18n="ui_63">Critical:</span></b> <span data-i18n="ui_64">Whoever loses the Drilling Platform usually loses the match</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="block-title"><span data-i18n="ui_65">Weekly Schedule</span></h3>
+  <div class="schedule">
+    <div class="day"><div class="name">MON</div><div class="activity"><span data-i18n="ui_66">Vote</span></div></div>
+    <div class="day"><div class="name">TUE</div><div class="activity"><span data-i18n="ui_67">Vote</span></div></div>
+    <div class="day"><div class="name">WED</div><div class="activity"><span data-i18n="ui_68">Register</span></div></div>
+    <div class="day"><div class="name">THU</div><div class="activity"><span data-i18n="ui_69">Register</span></div></div>
+    <div class="day"><div class="name">FRI</div><div class="activity"><span data-i18n="ui_70">Match</span></div></div>
+    <div class="day combat"><div class="name">SAT</div><div class="activity"><span data-i18n="ui_71">COMBAT</span></div></div>
+    <div class="day"><div class="name">SUN</div><div class="activity"><span data-i18n="ui_72">Rest</span></div></div>
+  </div>
+</section>
+
+<!-- ====== SQUADS TAB ====== -->
+<section class="panel" data-panel="squads">
+  <h2 class="section-title"><span data-i18n="ui_73">Squad Briefings</span></h2>
+  <div class="section-sub"><span data-i18n="ui_74">// 6 squads · 30 players · assigned by power</span></div>
+
+  <div class="squad-roster-summary">
+    <div class="roster-group tactician-group">
+      <div class="rg-label"><span data-i18n="ui_141">TACTICIAN</span> <span data-i18n="ui_143">Cmd</span></div>
+      <ul>
+        <li class="tact-name">Peck <span class="role-badge" data-i18n="ui_142">Strategist</span></li>
+      </ul>
+    </div>
+    <div class="roster-group squad-a">
+      <div class="rg-label"><span data-i18n="ui_147">SQUAD</span> A <span data-i18n="ui_144">Gateway</span></div>
+      <ul>
+        <li class="cmd">XXMAXIMUSSXX <span class="role-badge" data-i18n="ui_143">Cmd</span></li>
+        <li>أبو إلياس</li>
+        <li>Roronoa Zoro</li>
+        <li>EnoKez971</li>
+        <li>Konan</li>
+      </ul>
+    </div>
+    <div class="roster-group squad-b">
+      <div class="rg-label"><span data-i18n="ui_147">SQUAD</span> B <span data-i18n="ui_144">Gateway</span></div>
+      <ul>
+        <li class="cmd">Natalia <span class="role-badge" data-i18n="ui_143">Cmd</span></li>
+        <li>Susbko</li>
+        <li>RoxiEeh</li>
+        <li>Zeyna</li>
+        <li>kopek1998</li>
+      </ul>
+    </div>
+    <div class="roster-group squad-c">
+      <div class="rg-label"><span data-i18n="ui_147">SQUAD</span> C <span data-i18n="ui_145">Lighthouse</span></div>
+      <ul>
+        <li class="cmd">Chalot ชาลอต <span class="role-badge" data-i18n="ui_143">Cmd</span></li>
+        <li>Avl</li>
+        <li>Refy</li>
+        <li>Шымкент 17</li>
+        <li>PAPI SALTY</li>
+      </ul>
+    </div>
+    <div class="roster-group squad-d">
+      <div class="rg-label"><span data-i18n="ui_147">SQUAD</span> D <span data-i18n="ui_146">Raider</span></div>
+      <ul>
+        <li class="cmd">Moon <span class="role-badge" data-i18n="ui_143">Cmd</span></li>
+        <li>SlowEngine</li>
+        <li>Joi</li>
+        <li>Xanna</li>
+        <li>Traitor Lloyd</li>
+      </ul>
+    </div>
+    <div class="roster-group squad-e">
+      <div class="rg-label"><span data-i18n="ui_147">SQUAD</span> E <span data-i18n="ui_146">Raider</span></div>
+      <ul>
+        <li class="cmd">Martell <span class="role-badge" data-i18n="ui_143">Cmd</span></li>
+        <li>Monkey D Luffy</li>
+        <li>Маня</li>
+        <li>Benjamin</li>
+        <li>Sasha 972</li>
+      </ul>
+    </div>
+    <div class="roster-group squad-f">
+      <div class="rg-label"><span data-i18n="ui_147">SQUAD</span> F <span data-i18n="ui_146">Raider</span></div>
+      <ul>
+        <li class="cmd">Santa Cow <span class="role-badge" data-i18n="ui_143">Cmd</span></li>
+        <li>MiaHenry</li>
+        <li>Sparta</li>
+        <li>caiafaverde</li>
+      </ul>
+    </div>
+    <div class="roster-group reserves-summary">
+      <div class="rg-label"><span data-i18n="ui_140">Legion Reserves</span></div>
+      <ul>
+        <li>BoZo</li>
+        <li>义7MO MAHER义</li>
+        <li>Florante</li>
+        <li>Alexis_Tan</li>
+        <li>Miss Alexa</li>
+        <li>Николай</li>
+        <li>⚙ BTATS ⚙</li>
+        <li>Invictus</li>
+        <li>MommaBear</li>
+        <li>Naz05</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout-box">
+    <div class="label">⚔ <span data-i18n="ui_75">LEO Doctrine: Balanced Defense + Raid</span></div>
+    <div class="text">
+      <span data-i18n="ui_76">Each squad has 3 jobs across the battle: <b>CAPTURE</b> (Phase 1) → <b>DEFEND</b> (Phase 2) → <b>PUSH or RAID</b> (Phase 3). Every card shows a mini-map with your route, and three tactical boxes: 🛡 Defense (hold what you captured), ↩ Fallback (what to do if you lose ground), ⚔ Offense (how to raid enemy territory).</span>
+    </div>
+  </div>
+
+  <div class="faction-selector">
+    <div class="fs-label"><span data-i18n="ui_77">Your Faction:</span></div>
+    <div class="fs-buttons">
+      <button class="fs-btn active" data-faction="A">
+        <span class="crest">⚓</span>
+        <span class="fname">Imperium</span>
+      </button>
+      <button class="fs-btn" data-faction="B">
+        <span class="crest">☠</span>
+        <span class="fname">Bloodforged</span>
+      </button>
+      <button class="fs-btn" data-faction="C">
+        <span class="crest">★</span>
+        <span class="fname">Honorbound</span>
+      </button>
+    </div>
+    <div class="fs-hint">
+      <span data-i18n="ui_78">Cards below show routes for your faction</span>
+    </div>
+  </div>
+
+  <div id="squadCardsContainer" class="squad-cards-grid"></div>
+
+  <div class="tactician-block">
+    <h3>👁 <span data-i18n="ui_79">The Tactician</span></h3>
+    <p><b><span data-i18n="ui_139">Assigned Tactician:</span> <span class="tactician-name">Peck</span></b></p>
+    <p><span data-i18n="ui_80"><b>1 player from the Legion serves as Tactician.</b> Appointed by R4+ members. The Tactician does NOT fight directly — they command the battlefield.</span></p>
+    <ul>
+      <li><span data-i18n="ui_81"><b>Powers:</b> Place War Banners (Lethality+HP buff to nearby Squad), apply Tactics (cost Tactical Points), reassign Squad members during combat.</span></li>
+      <li><span data-i18n="ui_82"><b>Limits:</b> Cannot be Marshal. Cannot raid/retreat. Tactician troops sit at end of battle queue (attacked LAST).</span></li>
+      <li><span data-i18n="ui_83"><b>Tip:</b> Place War Banner #1 at A30, #3 at A31. Move banners as battle shifts.</span></li>
+      <li><span data-i18n="ui_84"><b>Tip:</b> Save Tactical Points for Phase 3 — apply tactics on enemy strongholds blocking A30/A31.</span></li>
+      <li><span data-i18n="ui_85"><b>Warning:</b> Changing Tactician mid-battle DEMOBILIZES both old and new Tactician's troops. Pick wisely from the start.</span></li>
+    </ul>
+  </div>
+
+
+</section>
+
+<!-- ====== LEGION 2 TAB ====== -->
+<section class="panel" data-panel="legion2">
+  <h2 class="section-title"><span data-i18n="ui_73">Squad Briefings</span></h2>
+  <div class="section-sub"><span data-i18n="ui_74">// 6 squads · 30 players · assigned by power</span></div>
+
+  <div class="squad-roster-summary">
+    <div class="roster-group tactician-group">
+      <div class="rg-label"><span data-i18n="ui_141">TACTICIAN</span> <span data-i18n="ui_143">Cmd</span></div>
+      <ul>
+        <li class="tact-name">Megumi Fushiguro <span class="role-badge" data-i18n="ui_142">Strategist</span></li>
+      </ul>
+    </div>
+    <div class="roster-group squad-a">
+      <div class="rg-label"><span data-i18n="ui_147">SQUAD</span> A <span data-i18n="ui_144">Critical</span></div>
+      <ul>
+        <li class="cmd">Inosuke 伊之助 <span class="role-badge" data-i18n="ui_143">Cmd</span></li>
+        <li>Carl</li>
+        <li>FUNTIK</li>
+        <li>BUTTERFLY</li>
+        <li>Alpha Wolf</li>
+      </ul>
+    </div>
+    <div class="roster-group squad-b">
+      <div class="rg-label"><span data-i18n="ui_147">SQUAD</span> B <span data-i18n="ui_144">Critical</span></div>
+      <ul>
+        <li class="cmd">Kasliキャスリィ <span class="role-badge" data-i18n="ui_143">Cmd</span></li>
+        <li>MarvelL</li>
+        <li>Pollofrito</li>
+        <li>JustHereForXP</li>
+        <li>Sunflower</li>
+      </ul>
+    </div>
+    <div class="roster-group squad-c">
+      <div class="rg-label"><span data-i18n="ui_147">SQUAD</span> C <span data-i18n="ui_145">Priority</span></div>
+      <ul>
+        <li class="cmd">Peace <span class="role-badge" data-i18n="ui_143">Cmd</span></li>
+        <li>Morgana</li>
+        <li>kezza3</li>
+        <li>Banditka</li>
+        <li>Ahmed22</li>
+      </ul>
+    </div>
+    <div class="roster-group squad-d">
+      <div class="rg-label"><span data-i18n="ui_147">SQUAD</span> D <span data-i18n="ui_148">Cross-Raider</span></div>
+      <ul>
+        <li class="cmd">Chieftain <span class="role-badge" data-i18n="ui_143">Cmd</span></li>
+        <li>black widow</li>
+        <li>Live72rus</li>
+        <li>Maria13 / Hotwheels</li>
+      </ul>
+    </div>
+    <div class="roster-group squad-e">
+      <div class="rg-label"><span data-i18n="ui_147">SQUAD</span> E <span data-i18n="ui_148">Cross-Raider</span></div>
+      <ul>
+        <li class="cmd">Drew <span class="role-badge" data-i18n="ui_143">Cmd</span></li>
+        <li>DoDzLegend WolF</li>
+        <li>Chaosqueen</li>
+        <li>Kucing Garong / Black Widow</li>
+      </ul>
+    </div>
+    <div class="roster-group squad-f">
+      <div class="rg-label"><span data-i18n="ui_147">SQUAD</span> F <span data-i18n="ui_146">Raider</span></div>
+      <ul>
+        <li class="cmd">Hantu Laut <span class="role-badge" data-i18n="ui_143">Cmd</span></li>
+        <li>XXMAXIXX</li>
+        <li>Tobery</li>
+        <li>Riddick</li>
+      </ul>
+    </div>
+    <div class="roster-group reserves-summary">
+      <div class="rg-label"><span data-i18n="ui_140">Legion Reserves</span></div>
+      <ul>
+        <li>Cgds</li>
+        <li>NoorofSteel</li>
+        <li>Анастасия_М</li>
+        <li>Esdeath</li>
+        <li>MiniLuna</li>
+        <li>-</li>
+        <li>-</li>
+        <li>-</li>
+        <li>-</li>
+        <li>-</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout-box">
+    <div class="label">⚔ <span data-i18n="ui_75">LEO Doctrine: Balanced Defense + Raid</span></div>
+    <div class="text">
+      <span data-i18n="ui_76">Each squad has 3 jobs across the battle: <b>CAPTURE</b> (Phase 1) → <b>DEFEND</b> (Phase 2) → <b>PUSH or RAID</b> (Phase 3). Every card shows a mini-map with your route, and three tactical boxes: 🛡 Defense (hold what you captured), ↩ Fallback (what to do if you lose ground), ⚔ Offense (how to raid enemy territory).</span>
+    </div>
+  </div>
+
+  <div class="faction-selector">
+    <div class="fs-label"><span data-i18n="ui_77">Your Faction:</span></div>
+    <div class="fs-buttons">
+      <button class="fs-btn active" data-faction="A">
+        <span class="crest">⚓</span>
+        <span class="fname">Imperium</span>
+      </button>
+      <button class="fs-btn" data-faction="B">
+        <span class="crest">☠</span>
+        <span class="fname">Bloodforged</span>
+      </button>
+      <button class="fs-btn" data-faction="C">
+        <span class="crest">★</span>
+        <span class="fname">Honorbound</span>
+      </button>
+    </div>
+    <div class="fs-hint">
+      <span data-i18n="ui_78">Cards below show routes for your faction</span>
+    </div>
+  </div>
+
+  <div id="legion2SquadCardsContainer" class="squad-cards-grid"></div>
+
+  <div class="tactician-block">
+    <h3>👁 <span data-i18n="ui_79">The Tactician</span></h3>
+    <p><b><span data-i18n="ui_139">Assigned Tactician:</span> <span class="tactician-name">Megumi Fushiguro</span></b></p>
+    <p><span data-i18n="ui_80"><b>1 player from the Legion serves as Tactician.</b> Appointed by R4+ members. The Tactician does NOT fight directly — they command the battlefield.</span></p>
+    <ul>
+      <li><span data-i18n="ui_81"><b>Powers:</b> Place War Banners (Lethality+HP buff to nearby Squad), apply Tactics (cost Tactical Points), reassign Squad members during combat.</span></li>
+      <li><span data-i18n="ui_82"><b>Limits:</b> Cannot be Marshal. Cannot raid/retreat. Tactician troops sit at end of battle queue (attacked LAST).</span></li>
+      <li><span data-i18n="ui_83"><b>Tip:</b> Place War Banner #1 at A30, #3 at A31. Move banners as battle shifts.</span></li>
+      <li><span data-i18n="ui_84"><b>Tip:</b> Save Tactical Points for Phase 3 — apply tactics on enemy strongholds blocking A30/A31.</span></li>
+      <li><span data-i18n="ui_85"><b>Warning:</b> Changing Tactician mid-battle DEMOBILIZES both old and new Tactician's troops. Pick wisely from the start.</span></li>
+    </ul>
+  </div>
+
+
+</section>
+
+<!-- ====== MECHANICS TAB ====== -->
+<section class="panel" data-panel="mechanics">
+  <h2 class="section-title"><span data-i18n="ui_86">Combat Mechanics</span></h2>
+  <div class="section-sub"><span data-i18n="ui_87">// Fuel · Respawn · Battle queue · Marshals</span></div>
+
+  <div class="mechanic-cards">
+    <div class="mech-card">
+      <div class="icon">⛽</div>
+      <h4><span data-i18n="ui_88">Fuel Economy</span></h4>
+      <p><span data-i18n="ui_89">Fuel powers EVERY action: marching, recruiting, raids, retreats, instant respawn. Fuel auto-regenerates over time. <span class="key">Marshals at Fuel Reserve Strongholds (Lighthouse, Wreckage, Stranded) recover fuel MUCH faster.</span></span></p>
+    </div>
+
+    <div class="mech-card">
+      <div class="icon">💀</div>
+      <h4><span data-i18n="ui_90">Death & Respawn</span></h4>
+      <p><span data-i18n="ui_91">Defeated troops are eliminated and return to their faction's <span class="key">Helipad</span>. Wait for respawn timer OR spend Fuel for <span class="key">instant respawn</span>. From Helipad, march back to the front.</span></p>
+    </div>
+
+    <div class="mech-card">
+      <div class="icon">⚔</div>
+      <h4><span data-i18n="ui_92">Combat Queue</span></h4>
+      <p><span data-i18n="ui_93">Battles happen 1-on-1 in <span class="key">order of arrival</span>. Each battle: 5s at Drilling Platform, 10s elsewhere. Winner moves to back of queue. Last troop standing controls the stronghold.</span></p>
+    </div>
+
+    <div class="mech-card">
+      <div class="icon">🎖</div>
+      <h4><span data-i18n="ui_94">Marshals</span></h4>
+      <p><span data-i18n="ui_95">R4+ members & Tacticians can appoint <span class="key">1 Marshal per Fuel Reserve Stronghold</span> (Lighthouse, Wreckage, Stranded). Marshals get drastically faster Fuel recovery. If no Marshal exists, any Warden with troops there can self-appoint.</span></p>
+    </div>
+
+    <div class="mech-card">
+      <div class="icon">⚡</div>
+      <h4><span data-i18n="ui_96">Raid & Retreat</span></h4>
+      <p><span data-i18n="ui_97">With <span class="key">5+ troops queued</span> at a stronghold, spend Fuel to: <b>Raid</b> = march to adjacent enemy stronghold, or <b>Retreat</b> = march to adjacent allied stronghold (loses some soldiers).</span></p>
+    </div>
+
+    <div class="mech-card">
+      <div class="icon">⏱</div>
+      <h4><span data-i18n="ui_98">Battle Speed-Up</span></h4>
+      <p><span data-i18n="ui_99">When BOTH sides have 5+ troops queued AND your Legion is among them, spend <span class="key">Diamonds</span> to fast-forward the battle. Use sparingly during critical Drilling Platform pushes.</span></p>
+    </div>
+  </div>
+
+  <h3 class="block-title"><span data-i18n="ui_100">Building Reference</span></h3>
+  <div class="building-grid">
+    <div class="bldg-card drilling">
+      <div class="ico">⚙</div>
+      <div class="info">
+        <div class="name"><span data-i18n="ui_101">Drilling Platform</span></div>
+        <div class="lvl">LV.5 · S100</div>
+        <div class="pts">+2,000/min · +40,000 <span data-i18n="ui_102">bonus</span></div>
+        <div class="desc"><span data-i18n="ui_103">Phase 3 only. Cannot have a Marshal. The decisive prize.</span></div>
+      </div>
+    </div>
+    <div class="bldg-card lighthouse">
+      <div class="ico">🗼</div>
+      <div class="info">
+        <div class="name"><span data-i18n="ui_104">Lighthouse</span></div>
+        <div class="lvl">LV.4 · A24, B24, C24</div>
+        <div class="pts">+1,500/min · <span data-i18n="ui_105">Fuel Reserve</span></div>
+        <div class="desc"><span data-i18n="ui_106">Phase 2 unlock. Marshal slot. Strategic point generator.</span></div>
+      </div>
+    </div>
+    <div class="bldg-card helipad">
+      <div class="ico">🚁</div>
+      <div class="info">
+        <div class="name"><span data-i18n="ui_107">Helipad</span></div>
+        <div class="lvl">A1 · B1 · C1</div>
+        <div class="pts">+1,500/min · <span data-i18n="ui_108">Respawn point</span></div>
+        <div class="desc"><span data-i18n="ui_109">Each faction's home base. Defeated troops respawn here.</span></div>
+      </div>
+    </div>
+    <div class="bldg-card wreckage">
+      <div class="ico">🚢</div>
+      <div class="info">
+        <div class="name"><span data-i18n="ui_110">Colossal Wreckage</span></div>
+        <div class="lvl">LV.3 · ×5 <span data-i18n="ui_111">per faction</span></div>
+        <div class="pts">+500/min · <span data-i18n="ui_112">Fuel Reserve</span></div>
+        <div class="desc"><span data-i18n="ui_113">Marshal slot. Heavy point output. A: A13, A21, A22, A23, A29.</span></div>
+      </div>
+    </div>
+    <div class="bldg-card stranded">
+      <div class="ico">⛴</div>
+      <div class="info">
+        <div class="name"><span data-i18n="ui_114">Stranded Ship</span></div>
+        <div class="lvl">LV.2 · ×9 <span data-i18n="ui_115">per faction</span></div>
+        <div class="pts">+150/min · <span data-i18n="ui_116">Marshal slot</span></div>
+        <div class="desc"><span data-i18n="ui_117">Mid-tier defenders. Useful for Marshal placement & fuel control.</span></div>
+      </div>
+    </div>
+    <div class="bldg-card vessel">
+      <div class="ico">🏭</div>
+      <div class="info">
+        <div class="name"><span data-i18n="ui_118">Vessel Station</span></div>
+        <div class="lvl">LV.1 · ×6 <span data-i18n="ui_119">per faction</span></div>
+        <div class="pts">+50/min · <span data-i18n="ui_120">Sandrunner access</span></div>
+        <div class="desc"><span data-i18n="ui_121"><b>30 & 31 connect to Drilling Platform.</b> Highest strategic value.</span></div>
+      </div>
+    </div>
+    <div class="bldg-card abandoned">
+      <div class="ico">◇</div>
+      <div class="info">
+        <div class="name"><span data-i18n="ui_122">Abandoned Ship</span></div>
+        <div class="lvl">LV.1 · ×9 <span data-i18n="ui_123">per faction</span></div>
+        <div class="pts">+50/min · <span data-i18n="ui_124">Basic point source</span></div>
+        <div class="desc"><span data-i18n="ui_125">Numerous low-value points. Useful early-phase grabs.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="leo-rules">
+    <h3>★ <span data-i18n="ui_126">Event Rules & Tips</span></h3>
+    <ol>
+      <li><span data-i18n="ui_127"><b>3 marches per Warden.</b> Each Warden deploys exactly 3 troops to the battlefield.</span></li>
+      <li><span data-i18n="ui_128"><b>3 heroes per march.</b> Each march carries 3 heroes — locked composition, plan accordingly.</span></li>
+      <li><span data-i18n="ui_129"><b>100,000 soldiers per march.</b> Cap each march at exactly 100k. Bring the strongest army composition.</span></li>
+      <li class="warn"><span data-i18n="ui_130"><b>⚠ DO NOT use Capacity Expansion buff.</b> Wasted resource. Standard 100k is the optimal load.</span></li>
+      <li><span data-i18n="ui_131"><b>Stay logged in during the week.</b> Members offline 5+ days cannot be assigned as Combatants.</span></li>
+      <li><span data-i18n="ui_132"><b>Spend Fuel wisely.</b> Save it for instant respawn during critical pushes — not for needless marches.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ====== TACTICIAN TAB ====== -->
+<section class="panel" data-panel="tactician">
+  <h2 class="section-title"><span data-i18n="ui_149">The Tactician</span></h2>
+  <div class="section-sub"><span data-i18n="ui_150">// 1 commander per Legion · battlefield brain · no direct combat</span></div>
+
+  <div class="callout-box">
+    <div class="label">👁 <span data-i18n="ui_151">Role Summary</span></div>
+    <div class="text">
+      <span data-i18n="ui_152"><b>Tacticians command, they don't brawl.</b> One per Legion, appointed by R4+ before the battle. They place War Banners, spend Tactical Points to disrupt the field, and reassign Squad members on the fly. Their own troop is a system-issued 100k unit that always sits at the BACK of the combat queue — meaning the Tactician dies last, and only after every Squad member at that Stronghold is gone.</span>
+    </div>
+  </div>
+
+  <h3 class="block-title">⚙ <span data-i18n="ui_153">Tactical Points (TP) — the Core Resource</span></h3>
+  <div class="mechanic-cards">
+    <div class="mech-card">
+      <div class="icon">🔋</div>
+      <h4><span data-i18n="ui_154">Recovery</span></h4>
+      <p><span data-i18n="ui_155">+<span class="key">1 TP every 60s</span> baseline. Recovery jumps to <span class="key">+50%</span> (1 TP / 40s) while the Tactician's troops are at a <b>contested Stronghold</b> or one <b>adjacent</b> to it.</span></p>
+    </div>
+    <div class="mech-card">
+      <div class="icon">🎯</div>
+      <h4><span data-i18n="ui_156">Where to Sit</span></h4>
+      <p><span data-i18n="ui_157">Park the Tactician's troop <b>next to the action</b>, not safely at A1. The 50% recovery boost is the difference between 4 and 6 tactics across the match — that's an entire extra Assault Breach + a Battlefield Aid.</span></p>
+    </div>
+    <div class="mech-card">
+      <div class="icon">⏱</div>
+      <h4><span data-i18n="ui_158">Ramp Math</span></h4>
+      <p><span data-i18n="ui_159">Cold start at 0 TP. After 60 min: <b>~60 TP baseline / ~90 TP boosted</b>. Plan budgets accordingly: P1 = build TP, P2 = spend on defense, P3 = burn everything on S100.</span></p>
+    </div>
+  </div>
+
+  <h3 class="block-title">⚔ <span data-i18n="ui_160">Tactics (TP-Spent Abilities)</span></h3>
+  <div class="building-grid">
+
+    <div class="bldg-card" style="border-left-color: #ff5530;">
+      <div class="ico" style="background: rgba(216,80,58,0.25); color: #ff5530;">💥</div>
+      <div class="info">
+        <div class="name"><span data-i18n="ui_161">Assault Breach</span></div>
+        <div class="lvl"><span data-i18n="ui_162">COST: 3 TP · RANGE: 1 hop</span></div>
+        <div class="pts"><span data-i18n="ui_163">90s burn · 5% max troops lost / 5s</span></div>
+        <div class="desc"><span data-i18n="ui_164">Detonates at a <b>non-allied</b> Stronghold up to 1 hop away. Defenders bleed 5% max troops every 5s for 90s — soldier types floor at 1 (no full kills, but huge softening). <b>Use BEFORE pushing</b> a contested target, not after you've already engaged.</span></div>
+      </div>
+    </div>
+
+    <div class="bldg-card" style="border-left-color: #4bce6f;">
+      <div class="ico" style="background: rgba(75,206,111,0.25); color: #4bce6f;">🛡</div>
+      <div class="info">
+        <div class="name"><span data-i18n="ui_165">Battlefield Aid</span></div>
+        <div class="lvl"><span data-i18n="ui_166">COST: 3 TP · RANGE: adjacent (allied)</span></div>
+        <div class="pts"><span data-i18n="ui_167">90s heal · 4% max troops / 5s</span></div>
+        <div class="desc"><span data-i18n="ui_168">Heals an <b>allied-occupied adjacent</b> Stronghold. Use it on A30/A31 the moment they take a serious push. 90s of regen often outlasts a single attack wave — turns a "we'll lose this in 30s" into "we held."</span></div>
+      </div>
+    </div>
+
+    <div class="bldg-card" style="border-left-color: #4aa0e8;">
+      <div class="ico" style="background: rgba(74,160,232,0.25); color: #4aa0e8;">🏃</div>
+      <div class="info">
+        <div class="name"><span data-i18n="ui_169">Flexible Maneuver</span></div>
+        <div class="lvl"><span data-i18n="ui_170">COST: 4 TP · TARGET: 1 Warden at this Stronghold</span></div>
+        <div class="pts"><span data-i18n="ui_171">120s window · usable up to 6 times</span></div>
+        <div class="desc"><span data-i18n="ui_172">Picks 1 garrisoned Warden and lets them <b>Raid or Retreat regardless of standby-troop count</b> for 120s. Bypasses the "5+ queued" requirement. <b>Cannot target the Tactician's own troops.</b> Best on a stranded raider who needs to fall back early or a striker who must push without enough queued bodies.</span></div>
+      </div>
+    </div>
+
+    <div class="bldg-card" style="border-left-color: #a870e0;">
+      <div class="ico" style="background: rgba(168,112,224,0.25); color: #a870e0;">🪖</div>
+      <div class="info">
+        <div class="name"><span data-i18n="ui_173">Swift Enlist</span></div>
+        <div class="lvl"><span data-i18n="ui_174">COST: 3 TP · TARGET: Legion-controlled Stronghold</span></div>
+        <div class="pts"><span data-i18n="ui_175">3 Mercenary Squads · 180s lifespan</span></div>
+        <div class="desc"><span data-i18n="ui_176">Spawns 3 mercenary squads at any Stronghold YOU control. Free defenders for 3 minutes — they vanish after. <b>Stack on Wreckages/Lighthouse</b> being raided in P2 to soak attackers without committing real Wardens.</span></div>
+      </div>
+    </div>
+
+    <div class="bldg-card" style="border-left-color: #f5c842;">
+      <div class="ico" style="background: rgba(245,200,66,0.25); color: #f5c842;">🚩</div>
+      <div class="info">
+        <div class="name"><span data-i18n="ui_177">Strategic Deployment</span></div>
+        <div class="lvl"><span data-i18n="ui_178">COST: 5 TP · TARGET: any non-Drilling Stronghold</span></div>
+        <div class="pts"><span data-i18n="ui_179">150s teleport window · 5 jumps / member</span></div>
+        <div class="desc"><span data-i18n="ui_180">Marks a Stronghold as a <b>Squad teleport pad</b>. Members spend Fuel to teleport in — up to 5 times each within 150s. <b>Instantly invalidated if the enemy captures it.</b> Most expensive tactic; use it once at P3 start to drop A+B onto A30/A31 for the S100 push.</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <h3 class="block-title">★ <span data-i18n="ui_181">Passive Traits (Always Active)</span></h3>
+  <div class="building-grid">
+    <div class="bldg-card" style="border-left-color: var(--sand-200);">
+      <div class="ico" style="background: var(--steel-700);">🪪</div>
+      <div class="info">
+        <div class="name"><span data-i18n="ui_182">Exclusive Troops</span></div>
+        <div class="lvl"><span data-i18n="ui_183">SYSTEM-ISSUED</span></div>
+        <div class="pts"><span data-i18n="ui_184">100k highest-tier soldiers · no heroes</span></div>
+        <div class="desc"><span data-i18n="ui_185">The Tactician fights with a system-provided 100k troop — no personal hero composition. When garrisoned, they default to the <b>END of the combat queue</b>: enemies must defeat every other Squad member at that Stronghold before they can even target the Tactician. Effectively a "last line."</span></div>
+      </div>
+    </div>
+    <div class="bldg-card" style="border-left-color: #ff5530;">
+      <div class="ico" style="background: rgba(216,80,58,0.25); color: #ff5530;">✊</div>
+      <div class="info">
+        <div class="name"><span data-i18n="ui_186">Unified Spirit (War Banners)</span></div>
+        <div class="lvl"><span data-i18n="ui_187">6 BANNER POINTS · 1 PER SQUAD</span></div>
+        <div class="pts"><span data-i18n="ui_188">+10% Lethality · +10% HP</span></div>
+        <div class="desc"><span data-i18n="ui_189">6 War Banner Points exist on the map. <b>Points 1, 3, 4, 6 open at start; Points 2 & 5 unlock in Phase 2.</b> A Squad fighting at the Stronghold holding their banner — or one adjacent to it — gets +10% Lethality and +10% HP. <b>Place, don't hoard:</b> banner #1 at A30, #3 at A31 from minute 0.</span></div>
+      </div>
+    </div>
+    <div class="bldg-card" style="border-left-color: var(--bloodforged);">
+      <div class="ico" style="background: rgba(216,80,58,0.25); color: var(--bloodforged);">🔥</div>
+      <div class="info">
+        <div class="name"><span data-i18n="ui_190">Strategic Position</span></div>
+        <div class="lvl"><span data-i18n="ui_191">DEATH PENALTY (FOR THE KILLER)</span></div>
+        <div class="pts"><span data-i18n="ui_192">+10% ATK · +10% DEF · 300s · non-stackable</span></div>
+        <div class="desc"><span data-i18n="ui_193">If the Tactician's troop is eliminated, every Warden in the <b>killer's Legion</b> gets a 5-minute morale buff. Translation: <b>do NOT die early.</b> A dead Tactician is a 5-minute combat boost handed to the enemy that finished them.</span></div>
+      </div>
+    </div>
+    <div class="bldg-card" style="border-left-color: var(--honorbound);">
+      <div class="ico" style="background: rgba(232,184,64,0.25); color: var(--honorbound);">🏆</div>
+      <div class="info">
+        <div class="name"><span data-i18n="ui_194">Shared Glory</span></div>
+        <div class="lvl"><span data-i18n="ui_195">REWARDS · NO INDIVIDUAL MERIT</span></div>
+        <div class="pts"><span data-i18n="ui_196">Tactician earns based on Legion's final rank</span></div>
+        <div class="desc"><span data-i18n="ui_197">Tacticians can't earn Merits or place on individual rankings. They get an <b>exclusive reward at match end</b> tied to the Legion's overall point ranking. <b>Implication:</b> the Tactician is rewarded for the team winning, not for personal kills — they should play purely selflessly.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="leo-rules">
+    <h3>★ <span data-i18n="ui_198">LEO Tactician Playbook — Phase by Phase</span></h3>
+    <ol>
+      <li><span data-i18n="ui_199"><b>READY (0–3 min):</b> Place War Banners <b>#1 at A30</b> and <b>#3 at A31</b> immediately. These are open from start and the +10% L / +10% HP buff is the difference between A and B holding their gateways. Park your own troop at <b>A29</b> (between A30 & A31) so you're adjacent to BOTH gateways for 50% TP recovery and adjacent Battlefield Aid range.</span></li>
+      <li><span data-i18n="ui_200"><b>PHASE 1 (3–20 min):</b> Stockpile TP. Your job is to <b>not spend</b> unless something is breaking. If a wreckage falls and a marshal slot is at risk, drop <b>Swift Enlist</b> (cheap at 3 TP). Banner #4 / #6 go on Squad C (A24 area) and Squad D/F (A23/A27 raid path) prep nodes.</span></li>
+      <li><span data-i18n="ui_201"><b>PHASE 2 (20–40 min):</b> Banners #2 and #5 unlock — re-place to follow the action. Cast <b>Battlefield Aid</b> on A24 the moment Squad C captures it (it WILL be counter-attacked). If A30/A31 is being probed, Battlefield Aid them too. Save 5+ TP for the P3 burn.</span></li>
+      <li><span data-i18n="ui_202"><b>PHASE 3 (40–55 min):</b> When S100 unlocks, fire <b>Strategic Deployment</b> on A30 or A31 (5 TP) so A+B can teleport stragglers in for the S100 push. Then <b>Assault Breach</b> any enemy stronghold blocking the S100 approach (B30, B31, C30, C31 are the threats). Move banners onto S100-adjacent nodes.</span></li>
+      <li><span data-i18n="ui_203"><b>FINAL 5 MIN (55–60 min):</b> Spam everything. <b>Battlefield Aid</b> S100 on cooldown. <b>Assault Breach</b> any enemy stack approaching S100. <b>Flexible Maneuver</b> a stuck Warden to retreat-and-relaunch. TP at zero is the goal — leftover TP is wasted points.</span></li>
+      <li class="warn"><span data-i18n="ui_204"><b>⚠ Position discipline:</b> Never put your Tactician troop on the front line alone. With Strategic Position trait, your death gives the killer's Legion +10% ATK/DEF for 5 minutes. Always sit BEHIND active Squad members so the queue protects you.</span></li>
+      <li class="warn"><span data-i18n="ui_205"><b>⚠ Don't swap mid-battle:</b> changing Tactician demobilizes BOTH the old and new Tactician's troops. You're locked in once the match starts — the wrong Tactician is better than no Tactician.</span></li>
+      <li><span data-i18n="ui_206"><b>Banner placement priorities (in order):</b> A30, A31, A24 (P2+), Squad C's raid launchpad (A28), then mobile re-placements as the front shifts. Banners are your most underused power — move them every 10 minutes.</span></li>
+    </ol>
+  </div>
+
+  <div class="callout-box" style="margin-top: 18px;">
+    <div class="label">💡 <span data-i18n="ui_207">TP Budget Cheat-Sheet (boosted ≈90 TP / match)</span></div>
+    <div class="text">
+      <span data-i18n="ui_208"><b>P1 spend (≤6 TP):</b> 1× Swift Enlist if a wreckage falls. Otherwise hoard.<br><b>P2 spend (≈12 TP):</b> 2× Battlefield Aid on A24 + a gateway · 1× Swift Enlist on Lighthouse.<br><b>P3 spend (≈25–30 TP):</b> 1× Strategic Deployment (5) · 2× Assault Breach (6) · 3× Battlefield Aid on S100 (9) · 1× Flexible Maneuver (4) · keep ≥3 TP in reserve for the final 60s.<br><b>Total:</b> ~45 TP across the match. The remaining ~45 TP regen is your safety margin for emergencies.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ====== BATTLE PLAN TAB ====== -->
+<section class="panel" data-panel="plan">
+  <h2 class="section-title"><span data-i18n="ui_133">Battle Plan</span></h2>
+  <div class="section-sub"><span data-i18n="ui_134">// pick your faction and squad · see your path per phase</span></div>
+
+  <div class="callout-box">
+    <div class="label">🎯 <span data-i18n="ui_135">Your Personal Plan</span></div>
+    <div class="text">
+      <span data-i18n="ui_136">1) Pick your faction. 2) Pick your squad. 3) Step through phases to see the route you'll walk and what to do at each phase.</span>
+    </div>
+  </div>
+
+  <!-- Faction selector -->
+  <div class="faction-selector" id="planFactionSelector">
+    <div class="fs-label"><span data-i18n="ui_137">Your Faction:</span></div>
+    <div class="fs-buttons">
+      <button class="fs-btn active" data-faction="A"><span class="crest">⚓</span><span class="fname">Imperium</span></button>
+      <button class="fs-btn" data-faction="B"><span class="crest">☠</span><span class="fname">Bloodforged</span></button>
+      <button class="fs-btn" data-faction="C"><span class="crest">★</span><span class="fname">Honorbound</span></button>
+    </div>
+  </div>
+
+  <!-- Squad selector -->
+  <div class="squad-selector" id="planSquadSelector">
+    <div class="ss-label"><span data-i18n="ui_138">Your Squad:</span></div>
+    <div class="ss-buttons" id="planSquadButtons"></div>
+  </div>
+
+  <!-- Phase tabs -->
+  <div class="phase-tabs" id="planPhaseTabs"></div>
+
+  <!-- Big focused map -->
+  <div class="plan-frame" id="planFrame">
+    <img class="plan-bg" id="planBg" alt="Sandsea map">
+    <svg class="plan-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none" id="planSvg">
+      <g id="planRoadsGroup"></g>
+      <g id="planNodesGroup"></g>
+      <g id="planRouteGroup"></g>
+      <g id="planSquadMarker"></g>
+    </svg>
+  </div>
+
+  <!-- Goal panel -->
+  <div class="plan-goal" id="planGoalBox">
+    <div class="goal-header">
+      <div class="goal-squad-badge" id="planGoalBadge">A</div>
+      <div class="goal-meta">
+        <div class="goal-squadname" id="planGoalSquadName">Gateway Alpha</div>
+        <div class="goal-phase-label" id="planGoalPhaseLabel">PHASE 1 GOAL</div>
+      </div>
+    </div>
+    <div class="goal-text" id="planGoalText">Select a squad and phase above.</div>
+    <div class="goal-route" id="planGoalRoute"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  LEO ALLIANCE · SANDSEA CONQUEST FIELD MANUAL · v3
+</footer>
+
+<!-- Data: config + external data files -->
+<script src="data/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="data/nodes.js"></script>
+<script src="data/edges.js"></script>
+<script src="data/plan.js"></script>
+<script src="data/squads.js"></script>
+<script src="data/rosters.js?v=20261024"></script>
+<script src="data/snapshots.js"></script>
+
+<!-- App modules -->
+<script src="js/map.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/app.js"></script>
+<script src="js/squads.js"></script>
+</body>
+</html>
